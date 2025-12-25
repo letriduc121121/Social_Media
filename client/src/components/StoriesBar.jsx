@@ -72,11 +72,11 @@ const StoriesBar = () => {
           </div>
         ))}
       </div>
-      {/* add story modal */}
+      {/* thêm story modal */}
       {showModal && (
         <StoryModal setShowModal={setShowModal} fetchStories={fetchStories} />
       )}
-      {/* view story modal */}
+      {/* xem story modal */}
       {viewStory && (
         <StoryViewer viewStory={viewStory} setViewStory={setViewStory} />
       )}

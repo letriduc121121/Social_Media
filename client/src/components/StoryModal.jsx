@@ -44,7 +44,7 @@ const StoryModal = ({ setShowModal, fetchStories }) => {
           >
             <ArrowLeft />
           </button>
-          <h2 className="text-lg font-semibold">Tao story</h2>
+          <h2 className="text-lg font-semibold">Tạo story</h2>
           <span className="w-10"></span>
         </div>
         <div
@@ -54,7 +54,7 @@ const StoryModal = ({ setShowModal, fetchStories }) => {
           {mode === "text" ? (
             <textarea
               className="bg-transparent text-white w-full h-full p-6 text-lg resize-none focus:outline-none"
-              placeholder="Write your story here..."
+              placeholder="Viết story của bạn tại đây..."
               name=""
               id=""
               onChange={(e) => setText(e.target.value)}
@@ -97,7 +97,7 @@ const StoryModal = ({ setShowModal, fetchStories }) => {
             }`}
           >
             <TextIcon size={18} />
-            Text
+            Văn bản
           </button>
           <label
             className={`flex-1 flex items-center justify-center gap-2
@@ -116,14 +116,14 @@ const StoryModal = ({ setShowModal, fetchStories }) => {
               className="hidden"
             />
             <Upload size={18} />
-            Photo/Video
+            Ảnh/Video
           </label>
         </div>
         <button
           onClick={() =>
             toast.promise(handleCreateStory(), {
-              loading: "Saving...",
-              success: <p>Story Added</p>,
+              loading: "Lưu...",
+              success: <p>Đã đăng tải story </p>,
               error: (e) => <p>{e.message}</p>,
             })
           }
@@ -133,7 +133,7 @@ const StoryModal = ({ setShowModal, fetchStories }) => {
           "
         >
           <SparkleIcon size={18} />
-          Create Story
+          Tạo story
         </button>
       </div>
     </div>

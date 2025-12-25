@@ -2,6 +2,7 @@ import { BadgeCheck, X } from "lucide-react";
 import React, { useEffect } from "react";
 
 const StoryViewer = ({ viewStory, setViewStory }) => {
+  // dong story
   const handleClose = () => {
     setViewStory(null);
   };
