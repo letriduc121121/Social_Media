@@ -12,7 +12,7 @@ const PostCard = ({ post }) => {
   const handleLike = async () => {};
   return (
     <div className="bg-white rounded-xl shadow p-4 space-y-4 w-full max-w-2xl">
-      {/* user info */}
+      {/* thông tin user */}
       <div className="inline-flex items-center cursor-pointer">
         <img
           src={post.user.profile_picture}
@@ -29,14 +29,14 @@ const PostCard = ({ post }) => {
           </div>
         </div>
       </div>
-      {/* content */}
+      {/* nội dung */}
       {post.content && (
         <div
           className="text-gray-800 text-sm whitespace-pre-line"
           dangerouslySetInnerHTML={{ __html: postWithHashtags }}
         />
       )}
-      {/* image */}
+      {/* ảnh */}
       <div>
         {post.image_urls.map((img, index) => (
           <img
@@ -49,7 +49,7 @@ const PostCard = ({ post }) => {
           />
         ))}
       </div>
-      {/* action */}
+      {/* thao tác */}
       <div className="flex items-center gap-4 text-gray-600 text-sm pt-2 border-t border-gray-300">
         <div className="flex items-center gap-1">
           <Heart
