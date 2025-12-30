@@ -70,20 +70,19 @@ const Connections = () => {
                 )
               }
 
-
+              {
+                currentTab === 'Pending' && (
+                  <button className="w-full p-2 text-sm rounded bg-slate-100 hover:bg-slate-200 text-black active:scale-95 transition cursosr-pointer">
+                    Accept</button>
+                )
+              }
               {
                 currentTab === 'Connections' && (
                   <button
                     onClick={() => navigate(`/messages/${user._id}`)}
                     className="w-full p-2 text-sm rounded bg-slate-100 hover:bg-slate-200 text-black active:scale-95 transition cursosr-pointer">
-                    <MessageSquare className="w-4 h-4" />
+                    <MessagesSquare className="w-4 h-4" />
                     Message</button>
-                )
-              }
-              {
-                currentTab === 'Pending' && (
-                  <button className="w-full p-2 text-sm rounded bg-slate-100 hover:bg-slate-200 text-black active:scale-95 transition cursosr-pointer">
-                    Accept</button>
                 )
               }
             </div>
