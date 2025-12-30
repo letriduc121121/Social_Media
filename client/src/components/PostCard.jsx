@@ -1,6 +1,7 @@
 import { Badge, BadgeCheck, Heart, MessageCircle, Share2 } from "lucide-react";
 import React, { useState } from "react";
 import moment from "moment";
+import { useNavigate } from "react-router-dom";
 import { dummyUserData } from "../assets/assets";
 const PostCard = ({ post }) => {
   const postWithHashtags = post.content?.replace(
@@ -9,11 +10,12 @@ const PostCard = ({ post }) => {
   );
   const [likes, setLikes] = useState(post.likes_count);
   const currentUser = dummyUserData;
-  const handleLike = async () => {};
+  const handleLike = async () => { };
+  const navigate = useNavigate();
   return (
     <div className="bg-white rounded-xl shadow p-4 space-y-4 w-full max-w-2xl">
       {/* thông tin user */}
-      <div className="inline-flex items-center cursor-pointer">
+      <div onClick={() => navigate('/profile/' + post.user._id)} className="inline-flex items-center cursor-pointer">
         <img
           src={post.user.profile_picture}
           alt=""
@@ -42,9 +44,8 @@ const PostCard = ({ post }) => {
           <img
             src={img}
             key={index}
-            className={`w-full h-48  rounded-lg ${
-              post.image_urls.length === 1 && "col-span-2 h-auto"
-            }`}
+            className={`w-full h-48  rounded-lg ${post.image_urls.length === 1 && "col-span-2 h-auto"
+              }`}
             alt=""
           />
         ))}
@@ -53,9 +54,8 @@ const PostCard = ({ post }) => {
       <div className="flex items-center gap-4 text-gray-600 text-sm pt-2 border-t border-gray-300">
         <div className="flex items-center gap-1">
           <Heart
-            className={`w-4 h-4 cursor-pointer ${
-              likes.includes(currentUser._id) && "text-red-500 fill-red-500"
-            }`}
+            className={`w-4 h-4 cursor-pointer ${likes.includes(currentUser._id) && "text-red-500 fill-red-500"
+              }`}
             onClick={handleLike}
           />
           <span>{likes.length}</span>

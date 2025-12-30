@@ -30,7 +30,7 @@ const RecentMessages = () => {
               <div className="flex justify-between items-center">
                 <p className="font-medium">{message.from_user_id.full_name}</p>
                 <p className="text-[10px] text-slate-400">
-                  {moment(message.createAt).fromNow()}
+                  {moment(message.createdAt).fromNow()}
                 </p>
               </div>
               <div className="flex justify-between">
@@ -45,7 +45,7 @@ const RecentMessages = () => {
           </Link>
         ))}
       </div>
-    </div>
+    </div >
   );
 };
 
